@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LaunchLane Lab</title>
+    <meta
+      name="description"
+      content="LaunchLane Lab turns a crowded go-live checklist into a launch lane, a post-launch queue, a deadline risk note, and a forwardable client update."
+    />
+    <meta property="og:title" content="LaunchLane Lab" />
+    <meta
+      property="og:description"
+      content="Compress pre-launch chaos into the one lane that has to go live now."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <main class="page">
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Go-live planning for freelancers and lean teams</p>
+          <h1>LaunchLane Lab</h1>
+          <p class="hero-text">
+            Turn a pre-launch task pile into one launch lane, a post-launch
+            queue, a deadline-risk note, and a message that explains what must
+            go live now and what can wait.
+          </p>
+        </div>
+        <div class="hero-side">
+          <p class="mini-label">Useful for</p>
+          <ul>
+            <li>launch weeks with too many last-minute requests</li>
+            <li>client launches drifting under deadline pressure</li>
+            <li>small teams protecting one hard ship date</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <section class="panel input-panel">
+          <div class="section-head">
+            <h2>Input</h2>
+            <p>Describe the launch goal, the live-date tasks, and the rule for what must ship first.</p>
+          </div>
+
+          <form id="launchForm">
+            <label>
+              Project or account
+              <input
+                id="project"
+                name="project"
+                type="text"
+                placeholder="Launch operations sprint"
+              />
+            </label>
+
+            <label>
+              Launch goal
+              <input
+                id="goal"
+                name="goal"
+                type="text"
+                placeholder="Go live with the highest-impact assets by Friday"
+              />
+            </label>
+
+            <label>
+              Go-live date or cutoff
+              <input
+                id="deadline"
+                name="deadline"
+                type="text"
+                placeholder="Friday 5 PM launch cutoff"
+              />
+            </label>
+
+            <label>
+              Launch checklist
+              <textarea
+                id="tasks"
+                name="tasks"
+                rows="6"
+                placeholder="Finalize landing page hero&#10;Approve ad copy&#10;Resize social image set&#10;Check analytics tags&#10;Polish internal notes"
+              ></textarea>
+            </label>
+
+            <label>
+              Launch-lane rule
+              <input
+                id="laneRule"
+                name="laneRule"
+                type="text"
+                placeholder="Only work directly tied to traffic, conversion, or launch QA stays active"
+              />
+            </label>
+
+            <label>
+              Risk if too much stays active
+              <input
+                id="risk"
+                name="risk"
+                type="text"
+                placeholder="The launch slips and the critical assets lose execution quality"
+              />
+            </label>
+
+            <div class="actions">
+              <button type="submit">Build Launch Lane</button>
+              <button type="button" id="sampleBtn" class="ghost">Load Sample</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="section-head">
+            <h2>Output</h2>
+            <p>Copy these blocks into email, Slack, Notion, or a launch memo.</p>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <div class="card-head">
+                <h3>Launch Lane</h3>
+                <button data-copy="lane">Copy</button>
+              </div>
+              <pre id="lane"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Post-Launch Queue</h3>
+                <button data-copy="later">Copy</button>
+              </div>
+              <pre id="later"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Risk Note</h3>
+                <button data-copy="riskNote">Copy</button>
+              </div>
+              <pre id="riskNote"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Client Update</h3>
+                <button data-copy="message">Copy</button>
+              </div>
+              <pre id="message"></pre>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <footer class="panel footer">
+        <div>
+          <p class="mini-label">Crypto payout wallet</p>
+          <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+        </div>
+        <button id="copyWallet" class="ghost">Copy Wallet</button>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
